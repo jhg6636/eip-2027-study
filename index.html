@@ -377,8 +377,24 @@
     </section>
   </main>
 
-  <script src="data.js"></script>
+  <script src="data.js" onerror="window.__NO_LOCAL_DATA=true"></script>
   <script>
+    const REMOTE_DATA_URL = "https://raw.githubusercontent.com/jhg6636/eip-2027-study/main/data.json";
+    async function bootApp() {
+      let DATA = window.STUDY_DATA;
+      if (!DATA) {
+        try {
+          const res = await fetch(REMOTE_DATA_URL + "?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          DATA = await res.json();
+        } catch (err) {
+          document.getElementById("mission-body").innerHTML = "<p style='color:#f87171'>학습 데이터를 불러오지 못했습니다: " + err.message + "</p>";
+          return;
+        }
+      }
+      initDashboard(DATA);
+    }
+    function initDashboard(DATA) {
     // Lightweight offline Markdown renderer
     function escapeHtml(s) {
       return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -473,7 +489,6 @@
       return html;
     }
 
-    const DATA = window.STUDY_DATA || { tracks: [], units: [], missions: [], flashcards: [], progress: {} };
     const STORE_KEY = "eip2027_study_state_v1";
     const savedState = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     const serverUnits = DATA.progress?.completedUnits || [];
@@ -737,6 +752,8 @@
     openUnit(state.currentUnitId);
     openMission(state.currentMissionId);
     renderFlashcard();
+    }
+    bootApp();
   </script>
 </body>
 </html>

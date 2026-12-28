@@ -143,7 +143,11 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write(";\n")
 
-    print(f"Built {out_path}: {len(units)} units, {len(missions)} missions, {len(all_flashcards)} flashcards.")
+    json_out_path = os.path.join(BASE_DIR, "data.json")
+    with open(json_out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+
+    print(f"Built {out_path} & {json_out_path}: {len(units)} units, {len(missions)} missions, {len(all_flashcards)} flashcards.")
 
 
 if __name__ == "__main__":
