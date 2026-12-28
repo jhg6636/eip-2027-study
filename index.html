@@ -4,439 +4,729 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#F6F5F1" />
   <link rel="manifest" href="manifest.json" />
-  <title>2027 정보처리기사 실기 합격 대시보드</title>
+  <title>2027 정보처리기사 실기 — 핵심 학습서</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #273449;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
-      --code-bg: #0b1120;
+      --paper-bg: #F6F5F1;
+      --sheet-bg: #FFFFFF;
+      --sidebar-bg: #F1EFE9;
+      --ink: #1C1917;
+      --ink-2: #44403C;
+      --muted: #78716C;
+      --rule: #E5E2DA;
+      --rule-strong: #292524;
+      --accent: #1B3B6F;
+      --accent-soft: #EEF2F7;
+      --warn: #9A3412;
+      --warn-bg: #FCF8F3;
+      --warn-border: #D97706;
+      --ok: #166534;
+      --ok-bg: #F2F9F5;
+      --code-bg: #F5F4EF;
+      --code-border: #E2DFD6;
+      --sidebar-w: 288px;
     }
+    [data-theme="dark"] {
+      --paper-bg: #171614;
+      --sheet-bg: #1E1D1B;
+      --sidebar-bg: #141312;
+      --ink: #E7E5E0;
+      --ink-2: #C7C3BC;
+      --muted: #938E85;
+      --rule: #2E2C28;
+      --rule-strong: #D6D3CD;
+      --accent: #8AB4E8;
+      --accent-soft: #242B35;
+      --warn: #F0A373;
+      --warn-bg: #251F1A;
+      --warn-border: #B45309;
+      --ok: #7CC99A;
+      --ok-bg: #1A2620;
+      --code-bg: #151412;
+      --code-border: #2C2A26;
+    }
+
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      padding: 0;
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.82;
+      letter-spacing: -0.012em;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 28px;
+
+    /* Layout */
+    .app {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      position: sticky;
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Book Table of Contents) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--rule);
+      position: fixed;
       top: 0;
-      z-index: 50;
-    }
-    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .pill {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--accent);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .pill.green {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.35);
-      color: var(--green);
-    }
-    .nav-tabs {
+      bottom: 0;
+      left: 0;
       display: flex;
-      gap: 8px;
-      padding: 14px 28px;
-      background: #131c31;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
+      flex-direction: column;
+      z-index: 60;
+      transition: transform 0.22s ease;
     }
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-      white-space: nowrap;
+    .sb-head {
+      padding: 22px 20px 16px;
+      border-bottom: 1px solid var(--rule);
     }
-    .tab-btn:hover { color: var(--text); background: var(--panel); }
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.4);
+    .sb-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--accent);
     }
-    main { max-width: 1240px; margin: 0 auto; padding: 24px 28px 60px; }
-    .section { display: none; }
-    .section.active { display: block; }
-
-    /* Progress Bar */
-    .progress-wrap {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 24px;
+    .sb-title {
+      margin: 4px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
     }
-    .progress-top { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px; }
-    .bar-bg { background: var(--code-bg); height: 10px; border-radius: 999px; overflow: hidden; }
-    .bar-fill { background: linear-gradient(90deg, var(--accent), var(--green)); height: 100%; width: 0%; transition: width 0.3s ease; }
-
-    /* Track Grid */
-    .track-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 20px;
+    .sb-meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    .track-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-    .track-header h2 { margin: 0; font-size: 1.08rem; color: var(--accent); }
-    .track-header span { font-size: 0.82rem; color: var(--muted); }
-    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-    .unit-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+    .sb-bar {
+      margin-top: 6px;
+      height: 3px;
+      background: var(--rule);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .sb-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .sb-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 24px;
+    }
+    .sb-nav-group {
+      margin-bottom: 16px;
+    }
+    .sb-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      transition: border-color 0.15s, transform 0.1s;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      text-align: left;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    .unit-item:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .unit-item.done { border-color: rgba(52, 211, 153, 0.45); opacity: 0.85; }
-    .unit-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
-    .unit-info { flex: 1; cursor: pointer; }
-    .unit-title { font-weight: 600; font-size: 0.93rem; color: var(--text); }
-    .unit-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .sb-item:hover {
+      background: rgba(128, 128, 128, 0.09);
+      color: var(--ink);
+    }
+    .sb-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sb-item.done .sb-unit-label {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--rule);
+    }
+    .sb-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sb-part-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      padding: 12px 10px 4px;
+      border-top: 1px solid var(--rule);
+      margin-top: 8px;
+    }
+    .sb-part-title:first-child {
+      border-top: none;
+      margin-top: 0;
+    }
+    .sb-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+    .text-btn:hover {
+      color: var(--ink);
+      background: rgba(128, 128, 128, 0.1);
+    }
 
-    /* Reader View */
-    .reader-bar {
+    /* Mobile Top Bar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--paper-bg);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-bar-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 55;
+    }
+    .backdrop.open { display: block; }
+
+    /* Main Reading Area */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 36px 28px 80px;
+      display: flex;
+      justify-content: center;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 760px;
+      background: var(--sheet-bg);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 48px 54px 56px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Chapter Top Strip */
+    .chapter-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-    .btn {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+    .chapter-kicker {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn.primary { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: var(--accent); }
-    .btn.success { background: rgba(52, 211, 153, 0.16); border-color: var(--green); color: var(--green); }
-
-    .md-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 28px;
-      margin-bottom: 18px;
-    }
-    .md-content h1 { margin-top: 0; font-size: 1.45rem; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .md-content h2 { font-size: 1.15rem; color: var(--accent); margin-top: 24px; }
-    .md-content h3 { font-size: 1.02rem; color: var(--amber); margin-top: 18px; }
-    .md-content blockquote {
-      margin: 12px 0;
-      padding: 10px 14px;
-      border-left: 3px solid var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      border-radius: 0 8px 8px 0;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-    }
-    .md-content pre {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-    .md-content code {
-      background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-      font-size: 0.86em;
-      color: #e2e8f0;
-    }
-    .md-content pre code { background: transparent; padding: 0; }
-    .md-content table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; display: block; overflow-x: auto; }
-    .md-content th, .md-content td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; white-space: nowrap; }
-    .md-content th { background: var(--panel-2); color: var(--accent); }
-    .md-content ul, .md-content ol { padding-left: 22px; }
-    .md-content li { margin: 4px 0; }
-    .sync-bar {
+    .quiet-controls {
       display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--sheet-bg);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--ink-2);
+      color: var(--ink);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .btn.primary {
+      color: #141312;
+    }
+    .btn.done-active {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    select.clean-select {
+      background: var(--sheet-bg);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+    }
+
+    /* Quiet Mission Timer */
+    .timer-inline {
+      display: inline-flex;
       align-items: center;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+      background: var(--paper-bg);
+      border: 1px solid var(--rule);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.82rem;
     }
-    @media (max-width: 640px) {
-      header { padding: 14px 16px; gap: 10px; }
-      .brand h1 { font-size: 1.05rem; }
-      .nav-tabs { padding: 10px 14px; }
-      main { padding: 16px 14px 60px; }
-      .md-card { padding: 16px 16px; }
-      .unit-grid { grid-template-columns: 1fr; }
-      .fc-stage { padding: 28px 18px; min-height: 200px; }
+    .timer-clock {
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 44px;
+      text-align: center;
     }
 
-    .answer-box { display: none; margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 16px; }
-    .answer-box.open { display: block; }
+    /* Textbook Editorial Typography */
+    .prose h1 {
+      margin: 0 0 14px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .prose h2 {
+      margin: 2.3em 0 0.85em;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .prose h3 {
+      margin: 1.6em 0 0.6em;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .prose h4 {
+      margin: 1.2em 0 0.4em;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .prose p {
+      margin: 0.75em 0;
+      color: var(--ink-2);
+    }
+    .prose strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .prose blockquote {
+      margin: 1.1em 0;
+      padding: 12px 16px;
+      background: var(--paper-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+    }
+    .prose blockquote p { margin: 0.25em 0; }
+    .prose hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 2em 0;
+    }
+    .prose ul, .prose ol {
+      margin: 0.65em 0 1em;
+      padding-left: 1.45em;
+      color: var(--ink-2);
+    }
+    .prose li {
+      margin: 0.35em 0;
+    }
+    .prose li > ul, .prose li > ol {
+      margin: 0.25em 0 0.35em;
+    }
+    .prose code {
+      font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+    .prose pre {
+      margin: 1.1em 0;
+      padding: 16px 18px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .prose pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+    }
 
-    /* Timer */
-    .timer-bar {
+    /* Textbook Academic Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.2em 0 1.5em;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    .prose th {
+      background: var(--paper-bg);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+    .prose td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    .prose tr:last-child td { border-bottom: none; }
+
+    /* Callout Section for Trap / Warning */
+    .callout-trap {
+      margin: 1.8em 0;
+      padding: 18px 22px;
+      background: var(--warn-bg);
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--warn-border);
+      border-radius: 4px;
+    }
+    .callout-trap h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      color: var(--warn);
+      font-size: 1.05rem;
+    }
+
+    /* Workbook Answer Key */
+    .answer-section {
+      margin-top: 2.2em;
+      padding-top: 1.4em;
+      border-top: 1px dashed var(--rule);
+    }
+    .answer-body {
+      display: none;
+      margin-top: 16px;
+      padding: 20px 24px;
+      background: var(--ok-bg);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--ok);
+      border-radius: 4px;
+    }
+    .answer-body.open { display: block; }
+    .answer-body h2 {
+      margin-top: 0;
+      border-bottom: none;
+      color: var(--ok);
+      font-size: 1.05rem;
+    }
+
+    /* Bottom Page Turn */
+    .page-turn {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 16px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .timer-display { font-family: monospace; font-size: 1.35rem; font-weight: 700; color: var(--amber); min-width: 72px; }
 
-    /* Flashcards */
-    .fc-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
-    select {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
+    /* Flashcards (Index Card Study Book Style) */
+    .fc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
     }
-    .fc-stage {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 28px;
-      min-height: 240px;
+    .index-card {
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      background: var(--paper-bg);
+      padding: 36px 32px;
+      min-height: 260px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      align-items: center;
-      text-align: center;
       cursor: pointer;
       user-select: none;
     }
-    .fc-badge { font-size: 0.8rem; color: var(--accent); margin-bottom: 12px; font-weight: 600; }
-    .fc-q { font-size: 1.15rem; font-weight: 600; max-width: 720px; }
-    .fc-a {
-      margin-top: 22px;
-      padding: 14px 20px;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 10px;
-      color: var(--green);
-      font-size: 1.1rem;
+    .index-card-meta {
+      font-size: 0.78rem;
       font-weight: 700;
-      display: none;
-      max-width: 720px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
     }
-    .fc-a.show { display: block; }
-    .fc-nav { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+    .index-card-q {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .index-card-hint {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .index-card-a {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--rule);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ok);
+      line-height: 1.6;
+    }
+    .index-card-a.show { display: block; }
+    .fc-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-bar { display: flex; }
+      .main { margin-left: 0; padding: 16px 12px 60px; }
+      .sheet { padding: 26px 20px 36px; border-radius: 4px; }
+      .prose h1 { font-size: 1.38rem; }
+      .prose table { font-size: 0.84rem; }
+      .prose th, .prose td { padding: 7px 9px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>2027 정보처리기사 실기 합격 대시보드</h1>
-      <p>전 범위 24개 유닛 · 데일리 미션 코치 · 키워드 플래시카드</p>
-    </div>
-    <div class="stats">
-      <span class="pill" id="dday-pill">D-Day 계산 중</span>
-      <span class="pill green" id="progress-pill">0 / 24 유닛 완료</span>
-    </div>
-  </header>
+  <div class="mobile-bar">
+    <button class="btn" id="open-toc-btn">목차</button>
+    <div class="mobile-bar-title" id="mobile-title">2027 정보처리기사 실기</div>
+    <button class="btn" id="mobile-theme-btn">야간</button>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
 
-  <nav class="nav-tabs">
-    <button class="tab-btn active" data-tab="mission">🔥 오늘의 데일리 미션</button>
-    <button class="tab-btn" data-tab="roadmap">📚 24유닛 로드맵</button>
-    <button class="tab-btn" data-tab="reader" id="reader-tab-btn">📖 유닛 학습 뷰어</button>
-    <button class="tab-btn" data-tab="flashcards">⚡ 키워드 플래시카드</button>
-  </nav>
-
-  <main>
-    <!-- TAB 1: DAILY MISSION -->
-    <section id="tab-mission" class="section active">
-      <div class="timer-bar">
-        <span>⏱️ 미션 타이머</span>
-        <span class="timer-display" id="timer-display">40:00</span>
-        <button class="btn primary" id="timer-start">시작</button>
-        <button class="btn" id="timer-pause">일시정지</button>
-        <button class="btn" id="timer-reset">40분 리셋</button>
-        <select id="mission-select" style="margin-left:auto;"></select>
-      </div>
-      <div class="md-card">
-        <div class="md-content" id="mission-body"></div>
-        <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn primary" id="toggle-mission-ans">정답 및 해설 보기</button>
-          <button class="btn success" id="complete-mission-btn">오늘의 미션 완료 체크</button>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-head">
+        <div class="sb-kicker">EIP 2027 · 실기 핵심서</div>
+        <div class="sb-title">정보처리기사 실기 24단원</div>
+        <div class="sb-meta">
+          <span id="dday-text">D-Day</span>
+          <span id="progress-text">0 / 24 단원</span>
         </div>
-        <div class="answer-box md-content" id="mission-answers"></div>
+        <div class="sb-bar"><div class="sb-bar-fill" id="sb-bar-fill"></div></div>
       </div>
-    </section>
 
-    <!-- TAB 2: 24-UNIT ROADMAP -->
-    <section id="tab-roadmap" class="section">
-      <div class="progress-wrap">
-        <div class="progress-top">
-          <strong>전체 진도율</strong>
-          <span id="progress-pct">0%</span>
+      <div class="sb-scroll" id="sb-scroll">
+        <div class="sb-nav-group">
+          <button class="sb-item" id="nav-mission">오늘의 데일리 미션</button>
+          <button class="sb-item" id="nav-flashcards">키워드 암기장 (134)</button>
         </div>
-        <div class="bar-bg"><div class="bar-fill" id="progress-bar"></div></div>
-        <div class="sync-bar">
-          <span style="font-size:0.82rem; color:var(--muted);">☁️ 크로스 기기 진도 백업 (Google Drive 등 저장용):</span>
-          <button class="btn" id="export-progress-btn">진도 JSON 다운로드</button>
-          <label class="btn" style="display:inline-block;">
-            진도 JSON 불러오기
-            <input type="file" id="import-progress-input" accept=".json" style="display:none;" />
+        <div id="toc-list"></div>
+      </div>
+
+      <div class="sb-foot">
+        <button class="text-btn" id="theme-btn">야간 모드</button>
+        <div>
+          <button class="text-btn" id="export-btn">진도 백업</button>
+          <label class="text-btn" style="display:inline-block;">
+            불러오기
+            <input type="file" id="import-input" accept=".json" style="display:none;" />
           </label>
         </div>
       </div>
-      <div id="tracks-container"></div>
-    </section>
+    </aside>
 
-    <!-- TAB 3: UNIT READER -->
-    <section id="tab-reader" class="section">
-      <div class="reader-bar">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <button class="btn" id="prev-unit-btn">← 이전 유닛</button>
-          <select id="unit-select"></select>
-          <button class="btn" id="next-unit-btn">다음 유닛 →</button>
-        </div>
-        <button class="btn success" id="toggle-unit-done-btn">유닛 완료 체크</button>
-      </div>
-      <div class="md-card">
-        <div class="md-content" id="unit-body"></div>
-        <div style="margin-top: 18px;">
-          <button class="btn primary" id="toggle-unit-ans">확인 문제 정답 및 해설 보기</button>
-        </div>
-        <div class="answer-box md-content" id="unit-answers"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: FLASHCARDS -->
-    <section id="tab-flashcards" class="section">
-      <div class="fc-controls">
-        <select id="fc-track-filter">
-          <option value="all">전체 트랙</option>
-        </select>
-        <button class="btn" id="fc-shuffle">🔀 셔플</button>
-        <span style="color:var(--muted); font-size:0.88rem;" id="fc-counter">0 / 0</span>
-      </div>
-      <div class="fc-stage" id="fc-stage">
-        <div class="fc-badge" id="fc-badge"></div>
-        <div class="fc-q" id="fc-q">카드를 클릭하면 정답 키워드가 표시됩니다.</div>
-        <div class="fc-a" id="fc-a"></div>
-      </div>
-      <div class="fc-nav">
-        <button class="btn" id="fc-prev">← 이전 카드</button>
-        <button class="btn primary" id="fc-flip">정답 보기 (Space)</button>
-        <button class="btn" id="fc-next">다음 카드 →</button>
-      </div>
-    </section>
-  </main>
+    <main class="main">
+      <article class="sheet" id="sheet">
+        <p style="color:var(--muted);">학습서를 불러오는 중입니다...</p>
+      </article>
+    </main>
+  </div>
 
   <script src="data.js" onerror="window.__NO_LOCAL_DATA=true"></script>
   <script>
     const REMOTE_DATA_URL = "https://raw.githubusercontent.com/jhg6636/eip-2027-study/main/data.json";
-    async function bootApp() {
-      let DATA = window.STUDY_DATA;
-      if (!DATA) {
-        try {
-          const res = await fetch(REMOTE_DATA_URL + "?t=" + Date.now());
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          DATA = await res.json();
-        } catch (err) {
-          document.getElementById("mission-body").innerHTML = "<p style='color:#f87171'>학습 데이터를 불러오지 못했습니다: " + err.message + "</p>";
-          return;
-        }
-      }
-      initDashboard(DATA);
+    const STORE_KEY = "eip2027_study_state_v1";
+    const THEME_KEY = "eip2027_theme_v1";
+
+    // Theme
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const label = theme === "dark" ? "종이 모드" : "야간 모드";
+      document.getElementById("theme-btn").textContent = label;
+      document.getElementById("mobile-theme-btn").textContent = theme === "dark" ? "종이" : "야간";
     }
-    function initDashboard(DATA) {
-    // Lightweight offline Markdown renderer
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    const toggleTheme = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+    document.getElementById("mobile-theme-btn").addEventListener("click", toggleTheme);
+
+    // Mobile drawer
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    function closeDrawer() { sidebar.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("open-toc-btn").addEventListener("click", () => { sidebar.classList.add("open"); backdrop.classList.add("open"); });
+    backdrop.addEventListener("click", closeDrawer);
+
+    // Markdown renderer (supports nested lists, tables, code, blockquotes, checkboxes, math preservation)
     function escapeHtml(s) {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
     function renderInline(s) {
+      // Protect inline code and math from markdown emphasis parsing
+      const tokens = [];
+      s = s.replace(/`([^`]+)`/g, (_, code) => {
+        tokens.push(`<code>${escapeHtml(code)}</code>`);
+        return `\u0000T${tokens.length - 1}\u0000`;
+      });
+      s = s.replace(/\$([^$\n]+)\$/g, (m) => {
+        tokens.push(escapeHtml(m));
+        return `\u0000T${tokens.length - 1}\u0000`;
+      });
       s = escapeHtml(s);
-      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      s = s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
       return s;
     }
+
     function renderMarkdown(md) {
       if (!md) return "";
       const lines = md.replace(/\r\n/g, "\n").split("\n");
       let html = "";
       let inCode = false;
       let codeBuf = [];
-      let inList = null;
       let inTable = false;
       let tableRows = [];
+      let listStack = []; // [{tag, indent}]
+      let inTrapBox = false;
 
-      function flushList() {
-        if (inList) { html += `</${inList}>`; inList = null; }
+      function closeLists(minIndent = -1) {
+        while (listStack.length && listStack[listStack.length - 1].indent >= minIndent) {
+          const top = listStack.pop();
+          html += `</${top.tag}>`;
+        }
       }
       function flushTable() {
         if (!inTable) return;
-        let t = "<table>";
+        let t = '<div class="table-wrap"><table>';
         tableRows.forEach((row, idx) => {
           if (idx === 1 && row.every(c => /^:?-{2,}:?$/.test(c.trim()))) return;
           const tag = idx === 0 ? "th" : "td";
           t += "<tr>" + row.map(c => `<${tag}>${renderInline(c.trim())}</${tag}>`).join("") + "</tr>";
         });
-        t += "</table>";
+        t += "</table></div>";
         html += t;
         inTable = false;
         tableRows = [];
+      }
+      function closeTrapIfNeeded() {
+        if (inTrapBox) {
+          closeLists();
+          flushTable();
+          html += "</div>";
+          inTrapBox = false;
+        }
       }
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (line.trim().startsWith("```")) {
-          flushList(); flushTable();
+          closeLists();
+          flushTable();
           if (!inCode) { inCode = true; codeBuf = []; }
           else { html += `<pre><code>${escapeHtml(codeBuf.join("\n"))}</code></pre>`; inCode = false; }
           continue;
@@ -444,316 +734,414 @@
         if (inCode) { codeBuf.push(line); continue; }
 
         if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
-          flushList();
+          closeLists();
           inTable = true;
-          const cells = line.trim().slice(1, -1).split("|");
-          tableRows.push(cells);
+          tableRows.push(line.trim().slice(1, -1).split("|"));
           continue;
         } else {
           flushTable();
         }
 
-        if (/^\s*---+\s*$/.test(line)) { flushList(); html += "<hr/>"; continue; }
+        if (/^\s*---+\s*$/.test(line)) {
+          closeLists();
+          closeTrapIfNeeded();
+          html += "<hr/>";
+          continue;
+        }
+
         const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
         if (hMatch) {
-          flushList();
+          closeLists();
           const lvl = hMatch[1].length;
-          html += `<h${lvl}>${renderInline(hMatch[2])}</h${lvl}>`;
+          const text = hMatch[2].trim();
+          if (lvl === 2) {
+            closeTrapIfNeeded();
+            if (text.includes("낚시") || text.includes("오답 포인트")) {
+              html += `<div class="callout-trap"><h2>${renderInline(text)}</h2>`;
+              inTrapBox = true;
+              continue;
+            }
+          }
+          html += `<h${lvl}>${renderInline(text)}</h${lvl}>`;
           continue;
         }
+
         if (line.startsWith(">")) {
-          flushList();
-          html += `<blockquote>${renderInline(line.replace(/^>\s?/, ""))}</blockquote>`;
+          closeLists();
+          html += `<blockquote><p>${renderInline(line.replace(/^>\s?/, ""))}</p></blockquote>`;
           continue;
         }
-        const ulMatch = line.match(/^\s*[-*]\s+(.+)$/);
-        if (ulMatch) {
-          if (inList !== "ul") { flushList(); html += "<ul>"; inList = "ul"; }
-          let item = ulMatch[1];
-          item = item.replace(/^\[ \]\s*/, '<input type="checkbox" style="margin-right:6px;"/>');
-          item = item.replace(/^\[x\]\s*/i, '<input type="checkbox" checked style="margin-right:6px;"/>');
-          html += `<li>${item.startsWith("<input") ? item.slice(0, item.indexOf(">") + 1) + renderInline(item.slice(item.indexOf(">") + 1)) : renderInline(item)}</li>`;
+
+        const ulMatch = line.match(/^(\s*)[-*]\s+(.+)$/);
+        const olMatch = line.match(/^(\s*)\d+\.\s+(.+)$/);
+        if (ulMatch || olMatch) {
+          const indent = (ulMatch ? ulMatch[1] : olMatch[1]).length;
+          const tag = ulMatch ? "ul" : "ol";
+          let content = ulMatch ? ulMatch[2] : olMatch[2];
+          if (!listStack.length || indent > listStack[listStack.length - 1].indent) {
+            html += `<${tag}>`;
+            listStack.push({ tag, indent });
+          } else {
+            while (listStack.length && indent < listStack[listStack.length - 1].indent) {
+              html += `</${listStack.pop().tag}>`;
+            }
+            if (!listStack.length || listStack[listStack.length - 1].tag !== tag) {
+              if (listStack.length) html += `</${listStack.pop().tag}>`;
+              html += `<${tag}>`;
+              listStack.push({ tag, indent });
+            }
+          }
+          let prefix = "";
+          if (/^\[ \]\s*/.test(content)) {
+            prefix = '<input type="checkbox" style="margin-right:7px;accent-color:var(--ok);" />';
+            content = content.replace(/^\[ \]\s*/, "");
+          } else if (/^\[x\]\s*/i.test(content)) {
+            prefix = '<input type="checkbox" checked style="margin-right:7px;accent-color:var(--ok);" />';
+            content = content.replace(/^\[x\]\s*/i, "");
+          }
+          html += `<li>${prefix}${renderInline(content)}</li>`;
           continue;
         }
-        const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
-        if (olMatch) {
-          if (inList !== "ol") { flushList(); html += "<ol>"; inList = "ol"; }
-          html += `<li>${renderInline(olMatch[1])}</li>`;
+
+        if (line.trim() === "") {
+          closeLists();
           continue;
         }
-        if (line.trim() === "") { flushList(); continue; }
-        flushList();
+        closeLists();
         html += `<p>${renderInline(line)}</p>`;
       }
-      flushList(); flushTable();
+
+      closeLists();
+      flushTable();
+      closeTrapIfNeeded();
       return html;
     }
 
-    const STORE_KEY = "eip2027_study_state_v1";
-    const savedState = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-    const serverUnits = DATA.progress?.completedUnits || [];
-    const serverMissions = DATA.progress?.completedMissions || [];
-    let state = savedState ? {
-      doneUnits: Array.from(new Set([...(savedState.doneUnits || []), ...serverUnits])),
-      doneMissions: Array.from(new Set([...(savedState.doneMissions || []), ...serverMissions])),
-      currentUnitId: savedState.currentUnitId || DATA.units[0]?.id || "unit-01",
-      currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || savedState.currentMissionId || "day-01"
-    } : {
-      doneUnits: [...serverUnits],
-      doneMissions: [...serverMissions],
-      currentUnitId: DATA.units[0]?.id || "unit-01",
-      currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || "day-01"
-    };
-    function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-
-    document.getElementById("export-progress-btn").addEventListener("click", () => {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        doneUnits: state.doneUnits,
-        doneMissions: state.doneMissions,
-        currentUnitId: state.currentUnitId
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "eip2027-progress.json";
-      a.click();
-    });
-    document.getElementById("import-progress-input").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          state.doneUnits = Array.from(new Set([...state.doneUnits, ...(imported.doneUnits || imported.completedUnits || [])]));
-          state.doneMissions = Array.from(new Set([...state.doneMissions, ...(imported.doneMissions || imported.completedMissions || [])]));
-          saveState();
-          renderRoadmap();
-          openMission(state.currentMissionId);
-          alert("진도를 성공적으로 불러와 병합했습니다!");
-        } catch {
-          alert("올바른 진도 JSON 파일이 아닙니다.");
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // D-Day
-    (function updateDDay() {
-      const target = new Date(DATA.progress?.examDate || "2027-04-17");
-      const now = new Date();
-      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-      document.getElementById("dday-pill").textContent = diff >= 0 ? `2027 1회 실기 D-${diff}` : `D+${Math.abs(diff)}`;
-    })();
-
-    // Tabs
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "tab-" + tabName));
-    }
-    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-
-    // Render Progress & Roadmap
-    function renderRoadmap() {
-      const total = DATA.units.length || 24;
-      const done = state.doneUnits.length;
-      const pct = Math.round((done / total) * 100);
-      document.getElementById("progress-pill").textContent = `${done} / ${total} 유닛 완료`;
-      document.getElementById("progress-pct").textContent = `${pct}% (${done}/${total})`;
-      document.getElementById("progress-bar").style.width = `${pct}%`;
-
-      const container = document.getElementById("tracks-container");
-      container.innerHTML = "";
-      DATA.tracks.forEach(track => {
-        const trackUnits = DATA.units.filter(u => u.trackId === track.id);
-        const card = document.createElement("div");
-        card.className = "track-card";
-        card.innerHTML = `<div class="track-header"><h2>${track.name}</h2><span>${track.subtitle}</span></div><div class="unit-grid"></div>`;
-        const grid = card.querySelector(".unit-grid");
-        trackUnits.forEach(u => {
-          const isDone = state.doneUnits.includes(u.id);
-          const item = document.createElement("div");
-          item.className = "unit-item" + (isDone ? " done" : "");
-          item.innerHTML = `
-            <input type="checkbox" ${isDone ? "checked" : ""} />
-            <div class="unit-info">
-              <div class="unit-title">${escapeHtml(u.title)}</div>
-              <div class="unit-meta">${escapeHtml(u.meta.replace(/\*\*/g, ""))}</div>
-            </div>
-          `;
-          item.querySelector("input").addEventListener("change", (e) => {
-            toggleUnitDone(u.id, e.target.checked);
-          });
-          item.querySelector(".unit-info").addEventListener("click", () => {
-            openUnit(u.id);
-            switchTab("reader");
-          });
-          grid.appendChild(item);
+    function renderMathIn(el) {
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
         });
-        container.appendChild(card);
+      }
+    }
+
+    async function boot() {
+      let DATA = window.STUDY_DATA;
+      if (!DATA) {
+        try {
+          const res = await fetch(REMOTE_DATA_URL + "?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          DATA = await res.json();
+        } catch (e) {
+          document.getElementById("sheet").innerHTML = `<p style="color:var(--warn);">데이터를 불러오지 못했습니다: ${escapeHtml(e.message)}</p>`;
+          return;
+        }
+      }
+      initBook(DATA);
+    }
+
+    function initBook(DATA) {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      const sU = DATA.progress?.completedUnits || [];
+      const sM = DATA.progress?.completedMissions || [];
+      let state = saved ? {
+        doneUnits: Array.from(new Set([...(saved.doneUnits || []), ...sU])),
+        doneMissions: Array.from(new Set([...(saved.doneMissions || []), ...sM])),
+        view: saved.view || "mission",
+        currentUnitId: saved.currentUnitId || DATA.units[0]?.id || "unit-01",
+        currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || saved.currentMissionId || "day-01"
+      } : {
+        doneUnits: [...sU],
+        doneMissions: [...sM],
+        view: "mission",
+        currentUnitId: DATA.units[0]?.id || "unit-01",
+        currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || "day-01"
+      };
+      const saveState = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
+
+      // D-Day
+      const diff = Math.ceil((new Date(DATA.progress?.examDate || "2027-04-17") - new Date()) / 864e5);
+      document.getElementById("dday-text").textContent = diff >= 0 ? `실기 D-${diff}` : `D+${Math.abs(diff)}`;
+
+      // Timer state (for mission)
+      let tSec = 2400, tId = null;
+      const fmtTime = () => String(Math.floor(tSec / 60)).padStart(2, "0") + ":" + String(tSec % 60).padStart(2, "0");
+
+      function updateSidebar() {
+        const total = DATA.units.length || 24;
+        const done = state.doneUnits.length;
+        document.getElementById("progress-text").textContent = `${done} / ${total} 단원`;
+        document.getElementById("sb-bar-fill").style.width = `${Math.round((done / total) * 100)}%`;
+
+        document.getElementById("nav-mission").classList.toggle("active", state.view === "mission");
+        document.getElementById("nav-flashcards").classList.toggle("active", state.view === "flashcards");
+        document.getElementById("nav-flashcards").textContent = `키워드 암기장 (${DATA.flashcards.length})`;
+
+        const toc = document.getElementById("toc-list");
+        toc.innerHTML = "";
+        DATA.tracks.forEach(tr => {
+          const h = document.createElement("div");
+          h.className = "sb-part-title";
+          h.textContent = tr.name.replace(/^Track\s*(\d+)\.\s*/, "PART 0$1 · ");
+          toc.appendChild(h);
+
+          DATA.units.filter(u => u.trackId === tr.id).forEach(u => {
+            const isDone = state.doneUnits.includes(u.id);
+            const isActive = state.view === "unit" && state.currentUnitId === u.id;
+            const row = document.createElement("div");
+            row.className = "sb-item" + (isActive ? " active" : "") + (isDone ? " done" : "");
+            const cleanTitle = u.title.replace(/^Unit\s*\d+:\s*/i, "");
+            row.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} /><span class="sb-unit-label"><strong>${String(u.num).padStart(2, "0")}</strong>. ${escapeHtml(cleanTitle)}</span>`;
+            row.querySelector("input").addEventListener("click", e => e.stopPropagation());
+            row.querySelector("input").addEventListener("change", e => {
+              toggleUnitDone(u.id, e.target.checked);
+            });
+            row.addEventListener("click", () => {
+              state.view = "unit";
+              state.currentUnitId = u.id;
+              saveState();
+              render();
+              closeDrawer();
+              window.scrollTo({ top: 0, behavior: "instant" });
+            });
+            toc.appendChild(row);
+          });
+        });
+      }
+
+      function toggleUnitDone(id, force) {
+        const ex = state.doneUnits.includes(id);
+        const nx = typeof force === "boolean" ? force : !ex;
+        if (nx && !ex) state.doneUnits.push(id);
+        if (!nx && ex) state.doneUnits = state.doneUnits.filter(x => x !== id);
+        saveState();
+        updateSidebar();
+        if (state.view === "unit" && state.currentUnitId === id) {
+          const btn = document.getElementById("unit-done-btn");
+          if (btn) {
+            btn.classList.toggle("done-active", nx);
+            btn.textContent = nx ? "학습 완료됨" : "단원 학습 완료";
+          }
+        }
+      }
+
+      function renderMissionView() {
+        const m = DATA.missions.find(x => x.id === state.currentMissionId) || DATA.missions[0];
+        if (!m) return;
+        document.getElementById("mobile-title").textContent = `Day ${m.day} 데일리 미션`;
+        const isDone = state.doneMissions.includes(m.id);
+        const opts = DATA.missions.map(x => `<option value="${x.id}" ${x.id === m.id ? "selected" : ""}>Day ${x.day}</option>`).join("");
+
+        const sheet = document.getElementById("sheet");
+        sheet.innerHTML = `
+          <div class="chapter-top">
+            <span class="chapter-kicker">DAILY MISSION · DAY ${String(m.day).padStart(2, "0")}</span>
+            <div class="quiet-controls">
+              <div class="timer-inline">
+                <span class="timer-clock" id="m-timer">${fmtTime()}</span>
+                <button class="text-btn" id="t-toggle">${tId ? "정지" : "시작"}</button>
+                <button class="text-btn" id="t-reset">리셋</button>
+              </div>
+              <select class="clean-select" id="m-select">${opts}</select>
+              <button class="btn ${isDone ? "done-active" : ""}" id="m-done-btn">${isDone ? "미션 완료됨" : "미션 완료"}</button>
+            </div>
+          </div>
+          <div class="prose" id="m-body">${renderMarkdown(m.bodyMd)}</div>
+          <div class="answer-section">
+            <button class="btn primary" id="m-ans-btn">정답 및 해설 펼치기</button>
+            <div class="answer-body prose" id="m-ans-body">${renderMarkdown(m.answersMd)}</div>
+          </div>
+        `;
+        renderMathIn(sheet);
+
+        document.getElementById("m-select").addEventListener("change", e => {
+          state.currentMissionId = e.target.value;
+          saveState();
+          renderMissionView();
+        });
+        document.getElementById("m-done-btn").addEventListener("click", () => {
+          const id = m.id;
+          state.doneMissions = state.doneMissions.includes(id) ? state.doneMissions.filter(x => x !== id) : [...state.doneMissions, id];
+          saveState();
+          renderMissionView();
+        });
+        document.getElementById("m-ans-btn").addEventListener("click", () => {
+          const box = document.getElementById("m-ans-body");
+          const open = box.classList.toggle("open");
+          document.getElementById("m-ans-btn").textContent = open ? "정답 및 해설 접기" : "정답 및 해설 펼치기";
+        });
+        document.getElementById("t-toggle").addEventListener("click", () => {
+          if (tId) { clearInterval(tId); tId = null; document.getElementById("t-toggle").textContent = "시작"; }
+          else {
+            document.getElementById("t-toggle").textContent = "정지";
+            tId = setInterval(() => {
+              if (tSec > 0) { tSec--; const el = document.getElementById("m-timer"); if (el) el.textContent = fmtTime(); }
+            }, 1000);
+          }
+        });
+        document.getElementById("t-reset").addEventListener("click", () => {
+          clearInterval(tId); tId = null; tSec = 2400;
+          const el = document.getElementById("m-timer"); if (el) el.textContent = fmtTime();
+          const btn = document.getElementById("t-toggle"); if (btn) btn.textContent = "시작";
+        });
+      }
+
+      function renderUnitView() {
+        const idx = DATA.units.findIndex(u => u.id === state.currentUnitId);
+        const u = DATA.units[idx >= 0 ? idx : 0];
+        if (!u) return;
+        const tr = DATA.tracks.find(t => t.id === u.trackId);
+        const isDone = state.doneUnits.includes(u.id);
+        document.getElementById("mobile-title").textContent = `Unit ${String(u.num).padStart(2, "0")}`;
+
+        const prevU = idx > 0 ? DATA.units[idx - 1] : null;
+        const nextU = idx < DATA.units.length - 1 ? DATA.units[idx + 1] : null;
+
+        const sheet = document.getElementById("sheet");
+        sheet.innerHTML = `
+          <div class="chapter-top">
+            <span class="chapter-kicker">PART 0${u.trackId} · UNIT ${String(u.num).padStart(2, "0")} — ${escapeHtml(tr ? tr.name.replace(/^Track\s*\d+\.\s*/, "") : "")}</span>
+            <div class="quiet-controls">
+              <button class="btn ${isDone ? "done-active" : ""}" id="unit-done-btn">${isDone ? "학습 완료됨" : "단원 학습 완료"}</button>
+            </div>
+          </div>
+          <div class="prose" id="u-body">${renderMarkdown(u.bodyMd)}</div>
+          <div class="answer-section">
+            <button class="btn primary" id="u-ans-btn">확인 문제 정답 및 해설 펼치기</button>
+            <div class="answer-body prose" id="u-ans-body">${renderMarkdown(u.answersMd)}</div>
+          </div>
+          <div class="page-turn">
+            ${prevU ? `<button class="btn" id="go-prev">← Unit ${String(prevU.num).padStart(2, "0")}</button>` : `<span></span>`}
+            <button class="btn ${isDone ? "done-active" : ""}" id="unit-done-btn-2">${isDone ? "학습 완료됨" : "이 단원 완료 체크"}</button>
+            ${nextU ? `<button class="btn" id="go-next">Unit ${String(nextU.num).padStart(2, "0")} →</button>` : `<span></span>`}
+          </div>
+        `;
+        renderMathIn(sheet);
+
+        const handleDone = () => {
+          toggleUnitDone(u.id);
+          const nowDone = state.doneUnits.includes(u.id);
+          ["unit-done-btn", "unit-done-btn-2"].forEach(bid => {
+            const b = document.getElementById(bid);
+            if (b) { b.classList.toggle("done-active", nowDone); b.textContent = nowDone ? "학습 완료됨" : "단원 학습 완료"; }
+          });
+        };
+        document.getElementById("unit-done-btn").addEventListener("click", handleDone);
+        document.getElementById("unit-done-btn-2").addEventListener("click", handleDone);
+        document.getElementById("u-ans-btn").addEventListener("click", () => {
+          const box = document.getElementById("u-ans-body");
+          const open = box.classList.toggle("open");
+          document.getElementById("u-ans-btn").textContent = open ? "정답 및 해설 접기" : "확인 문제 정답 및 해설 펼치기";
+        });
+        if (prevU) document.getElementById("go-prev").addEventListener("click", () => { state.currentUnitId = prevU.id; saveState(); render(); window.scrollTo({ top: 0, behavior: "instant" }); });
+        if (nextU) document.getElementById("go-next").addEventListener("click", () => { state.currentUnitId = nextU.id; saveState(); render(); window.scrollTo({ top: 0, behavior: "instant" }); });
+      }
+
+      let fcFilter = "all", fcList = [...DATA.flashcards], fcIdx = 0;
+      function renderFlashcardView() {
+        document.getElementById("mobile-title").textContent = "키워드 암기장";
+        const trackOpts = `<option value="all" ${fcFilter === "all" ? "selected" : ""}>전 범위 (${DATA.flashcards.length})</option>` +
+          DATA.tracks.map(t => `<option value="${t.id}" ${fcFilter === String(t.id) ? "selected" : ""}>PART 0${t.id}. ${t.name.replace(/^Track\s*\d+\.\s*/, "")}</option>`).join("");
+
+        const card = fcList[fcIdx];
+        const sheet = document.getElementById("sheet");
+        sheet.innerHTML = `
+          <div class="chapter-top">
+            <span class="chapter-kicker">KEYWORD WORKBOOK · 키워드 암기장</span>
+            <div class="quiet-controls">
+              <select class="clean-select" id="fc-filter">${trackOpts}</select>
+              <button class="btn" id="fc-shuffle">무작위 섞기</button>
+            </div>
+          </div>
+          <div class="index-card" id="fc-card">
+            <div class="index-card-meta">${card ? `UNIT ${String(card.unitNum).padStart(2, "0")} · ${fcIdx + 1} / ${fcList.length}` : "0 / 0"}</div>
+            <div class="index-card-q">${card ? escapeHtml(card.q) : "카드가 없습니다."}</div>
+            <div class="index-card-hint" id="fc-hint">카드를 클릭하거나 Space 키를 눌러 정답 키워드를 확인하세요.</div>
+            <div class="index-card-a" id="fc-ans">${card ? escapeHtml(card.a) : ""}</div>
+          </div>
+          <div class="fc-actions">
+            <button class="btn" id="fc-prev">← 이전</button>
+            <button class="btn primary" id="fc-flip">정답 확인 (Space)</button>
+            <button class="btn" id="fc-next">다음 →</button>
+          </div>
+        `;
+        renderMathIn(sheet);
+
+        const flip = () => {
+          const a = document.getElementById("fc-ans");
+          const h = document.getElementById("fc-hint");
+          const shown = a.classList.toggle("show");
+          if (h) h.style.display = shown ? "none" : "block";
+        };
+        document.getElementById("fc-card").addEventListener("click", flip);
+        document.getElementById("fc-flip").addEventListener("click", flip);
+        document.getElementById("fc-prev").addEventListener("click", () => { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcardView(); } });
+        document.getElementById("fc-next").addEventListener("click", () => { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcardView(); } });
+        document.getElementById("fc-filter").addEventListener("change", e => {
+          fcFilter = e.target.value;
+          fcList = fcFilter === "all" ? [...DATA.flashcards] : DATA.flashcards.filter(c => String(c.trackId) === fcFilter);
+          fcIdx = 0;
+          renderFlashcardView();
+        });
+        document.getElementById("fc-shuffle").addEventListener("click", () => {
+          for (let i = fcList.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+          }
+          fcIdx = 0;
+          renderFlashcardView();
+        });
+      }
+
+      document.addEventListener("keydown", e => {
+        if (state.view !== "flashcards") return;
+        if (e.code === "Space") { e.preventDefault(); const a = document.getElementById("fc-ans"); if (a) { const s = a.classList.toggle("show"); const h = document.getElementById("fc-hint"); if (h) h.style.display = s ? "none" : "block"; } }
+        if (e.code === "ArrowRight" && fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcardView(); }
+        if (e.code === "ArrowLeft" && fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcardView(); }
       });
-    }
 
-    function toggleUnitDone(unitId, force) {
-      const exists = state.doneUnits.includes(unitId);
-      const next = typeof force === "boolean" ? force : !exists;
-      if (next && !exists) state.doneUnits.push(unitId);
-      if (!next && exists) state.doneUnits = state.doneUnits.filter(id => id !== unitId);
-      saveState();
-      renderRoadmap();
-      updateUnitDoneButton();
-    }
+      document.getElementById("nav-mission").addEventListener("click", () => { state.view = "mission"; saveState(); render(); closeDrawer(); window.scrollTo({ top: 0, behavior: "instant" }); });
+      document.getElementById("nav-flashcards").addEventListener("click", () => { state.view = "flashcards"; saveState(); render(); closeDrawer(); window.scrollTo({ top: 0, behavior: "instant" }); });
 
-    // Unit Reader
-    const unitSelect = document.getElementById("unit-select");
-    DATA.units.forEach(u => {
-      const opt = document.createElement("option");
-      opt.value = u.id;
-      opt.textContent = u.title;
-      unitSelect.appendChild(opt);
-    });
-    function updateUnitDoneButton() {
-      const btn = document.getElementById("toggle-unit-done-btn");
-      const isDone = state.doneUnits.includes(state.currentUnitId);
-      btn.textContent = isDone ? "✅ 완료됨 (취소)" : "유닛 완료 체크";
-    }
-    function openUnit(unitId) {
-      const u = DATA.units.find(x => x.id === unitId) || DATA.units[0];
-      if (!u) return;
-      state.currentUnitId = u.id;
-      saveState();
-      unitSelect.value = u.id;
-      document.getElementById("unit-body").innerHTML = renderMarkdown(u.bodyMd);
-      document.getElementById("unit-answers").innerHTML = renderMarkdown(u.answersMd);
-      document.getElementById("unit-answers").classList.remove("open");
-      document.getElementById("toggle-unit-ans").textContent = "확인 문제 정답 및 해설 보기";
-      updateUnitDoneButton();
-    }
-    unitSelect.addEventListener("change", e => openUnit(e.target.value));
-    document.getElementById("prev-unit-btn").addEventListener("click", () => {
-      const idx = DATA.units.findIndex(u => u.id === state.currentUnitId);
-      if (idx > 0) openUnit(DATA.units[idx - 1].id);
-    });
-    document.getElementById("next-unit-btn").addEventListener("click", () => {
-      const idx = DATA.units.findIndex(u => u.id === state.currentUnitId);
-      if (idx >= 0 && idx < DATA.units.length - 1) openUnit(DATA.units[idx + 1].id);
-    });
-    document.getElementById("toggle-unit-done-btn").addEventListener("click", () => toggleUnitDone(state.currentUnitId));
-    document.getElementById("toggle-unit-ans").addEventListener("click", () => {
-      const box = document.getElementById("unit-answers");
-      const open = box.classList.toggle("open");
-      document.getElementById("toggle-unit-ans").textContent = open ? "정답 및 해설 숨기기" : "확인 문제 정답 및 해설 보기";
-    });
+      // Export / Import progress
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), doneUnits: state.doneUnits, doneMissions: state.doneMissions, currentUnitId: state.currentUnitId }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "eip2027-progress.json";
+        a.click();
+      });
+      document.getElementById("import-input").addEventListener("change", e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const imp = JSON.parse(r.result);
+            state.doneUnits = Array.from(new Set([...state.doneUnits, ...(imp.doneUnits || imp.completedUnits || [])]));
+            state.doneMissions = Array.from(new Set([...state.doneMissions, ...(imp.doneMissions || imp.completedMissions || [])]));
+            saveState();
+            render();
+            alert("진도를 불러와 병합했습니다.");
+          } catch { alert("올바른 JSON 파일이 아닙니다."); }
+        };
+        r.readAsText(f);
+      });
 
-    // Missions
-    const missionSelect = document.getElementById("mission-select");
-    DATA.missions.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = m.id;
-      opt.textContent = `Day ${m.day}: ${m.title.replace(/^Day\s*\d+\s*데일리\s*미션\s*[—-]\s*/, "")}`;
-      missionSelect.appendChild(opt);
-    });
-    function openMission(missionId) {
-      const m = DATA.missions.find(x => x.id === missionId) || DATA.missions[0];
-      if (!m) return;
-      state.currentMissionId = m.id;
-      saveState();
-      missionSelect.value = m.id;
-      document.getElementById("mission-body").innerHTML = renderMarkdown(m.bodyMd);
-      document.getElementById("mission-answers").innerHTML = renderMarkdown(m.answersMd);
-      document.getElementById("mission-answers").classList.remove("open");
-      document.getElementById("toggle-mission-ans").textContent = "정답 및 해설 보기";
-      const done = state.doneMissions.includes(m.id);
-      document.getElementById("complete-mission-btn").textContent = done ? "✅ 오늘의 미션 완료됨" : "오늘의 미션 완료 체크";
-    }
-    missionSelect.addEventListener("change", e => openMission(e.target.value));
-    document.getElementById("toggle-mission-ans").addEventListener("click", () => {
-      const box = document.getElementById("mission-answers");
-      const open = box.classList.toggle("open");
-      document.getElementById("toggle-mission-ans").textContent = open ? "정답 및 해설 숨기기" : "정답 및 해설 보기";
-    });
-    document.getElementById("complete-mission-btn").addEventListener("click", () => {
-      const id = state.currentMissionId;
-      if (state.doneMissions.includes(id)) state.doneMissions = state.doneMissions.filter(x => x !== id);
-      else state.doneMissions.push(id);
-      saveState();
-      openMission(id);
-    });
-
-    // Timer
-    let timerSec = 40 * 60;
-    let timerId = null;
-    function renderTimer() {
-      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-      const s = String(timerSec % 60).padStart(2, "0");
-      document.getElementById("timer-display").textContent = `${m}:${s}`;
-    }
-    document.getElementById("timer-start").addEventListener("click", () => {
-      if (timerId) return;
-      timerId = setInterval(() => { if (timerSec > 0) { timerSec--; renderTimer(); } }, 1000);
-    });
-    document.getElementById("timer-pause").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
-    document.getElementById("timer-reset").addEventListener("click", () => { clearInterval(timerId); timerId = null; timerSec = 40 * 60; renderTimer(); });
-
-    // Flashcards
-    const fcFilter = document.getElementById("fc-track-filter");
-    DATA.tracks.forEach(t => {
-      const opt = document.createElement("option");
-      opt.value = String(t.id);
-      opt.textContent = t.name;
-      fcFilter.appendChild(opt);
-    });
-    let fcList = [...DATA.flashcards];
-    let fcIdx = 0;
-    function filterFlashcards() {
-      const v = fcFilter.value;
-      fcList = v === "all" ? [...DATA.flashcards] : DATA.flashcards.filter(c => String(c.trackId) === v);
-      fcIdx = 0;
-      renderFlashcard();
-    }
-    function renderFlashcard() {
-      const counter = document.getElementById("fc-counter");
-      const badge = document.getElementById("fc-badge");
-      const q = document.getElementById("fc-q");
-      const a = document.getElementById("fc-a");
-      a.classList.remove("show");
-      if (!fcList.length) {
-        counter.textContent = "0 / 0"; badge.textContent = ""; q.textContent = "플래시카드가 없습니다."; a.textContent = ""; return;
+      function render() {
+        updateSidebar();
+        if (state.view === "mission") renderMissionView();
+        else if (state.view === "unit") renderUnitView();
+        else renderFlashcardView();
       }
-      const card = fcList[fcIdx];
-      counter.textContent = `${fcIdx + 1} / ${fcList.length}`;
-      badge.textContent = `Unit ${String(card.unitNum).padStart(2, "0")}`;
-      q.textContent = card.q;
-      a.textContent = card.a;
+      render();
     }
-    fcFilter.addEventListener("change", filterFlashcards);
-    document.getElementById("fc-shuffle").addEventListener("click", () => {
-      for (let i = fcList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
-      }
-      fcIdx = 0;
-      renderFlashcard();
-    });
-    document.getElementById("fc-stage").addEventListener("click", () => document.getElementById("fc-a").classList.toggle("show"));
-    document.getElementById("fc-flip").addEventListener("click", () => document.getElementById("fc-a").classList.toggle("show"));
-    document.getElementById("fc-prev").addEventListener("click", () => { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcard(); } });
-    document.getElementById("fc-next").addEventListener("click", () => { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcard(); } });
-    document.addEventListener("keydown", e => {
-      if (!document.getElementById("tab-flashcards").classList.contains("active")) return;
-      if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-a").classList.toggle("show"); }
-      if (e.code === "ArrowRight") { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcard(); }
-      if (e.code === "ArrowLeft") { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcard(); }
-    });
 
-    // Init
-    renderRoadmap();
-    openUnit(state.currentUnitId);
-    openMission(state.currentMissionId);
-    renderFlashcard();
-    }
-    bootApp();
+    window.addEventListener("DOMContentLoaded", boot);
   </script>
 </body>
 </html>
