@@ -1,0 +1,14 @@
+{
+  "examDate": "2027-04-17",
+  "examName": "2027년 1회 정보처리기사 실기",
+  "currentDay": 1,
+  "completedUnits": [],
+  "completedMissions": [],
+  "weakPoints": [
+    "C printf 출력 인자 누락 주의",
+    "Java 필드 및 static 메서드 정적 바인딩",
+    "SQL LEFT OUTER JOIN 후 NULL 행 COUNT(*)",
+    "소공/테스트/패턴 채점 키워드(MC/DC, 퍼사드, 스탬프 결합도)",
+    "보안 접근통제 모델(BLP/Biba) 및 IPv4 서브네팅 계산"
+  ]
+}

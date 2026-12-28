@@ -1,0 +1,8 @@
+{
+  "name": "2027 정보처리기사 실기 합격 대시보드",
+  "short_name": "정처기2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a"
+}
