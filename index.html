@@ -853,13 +853,13 @@
         doneMissions: Array.from(new Set([...(saved.doneMissions || []), ...sM])),
         view: saved.view || "mission",
         currentUnitId: saved.currentUnitId || DATA.units[0]?.id || "unit-01",
-        currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || saved.currentMissionId || "day-01"
+        currentMissionId: saved.currentMissionId || DATA.missions[0]?.id || "day-01"
       } : {
         doneUnits: [...sU],
         doneMissions: [...sM],
         view: "mission",
         currentUnitId: DATA.units[0]?.id || "unit-01",
-        currentMissionId: DATA.missions[DATA.missions.length - 1]?.id || "day-01"
+        currentMissionId: DATA.missions[0]?.id || "day-01"
       };
       const saveState = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
 
@@ -878,6 +878,7 @@
         document.getElementById("sb-bar-fill").style.width = `${Math.round((done / total) * 100)}%`;
 
         document.getElementById("nav-mission").classList.toggle("active", state.view === "mission");
+        document.getElementById("nav-mission").textContent = `24일 데일리 학습서 (${state.doneMissions.length}/${DATA.missions.length})`;
         document.getElementById("nav-flashcards").classList.toggle("active", state.view === "flashcards");
         document.getElementById("nav-flashcards").textContent = `키워드 암기장 (${DATA.flashcards.length})`;
 
@@ -930,24 +931,31 @@
       }
 
       function renderMissionView() {
-        const m = DATA.missions.find(x => x.id === state.currentMissionId) || DATA.missions[0];
+        const mIdx = DATA.missions.findIndex(x => x.id === state.currentMissionId);
+        const m = DATA.missions[mIdx >= 0 ? mIdx : 0];
         if (!m) return;
-        document.getElementById("mobile-title").textContent = `Day ${m.day} 데일리 미션`;
+        const prevM = mIdx > 0 ? DATA.missions[mIdx - 1] : null;
+        const nextM = mIdx >= 0 && mIdx < DATA.missions.length - 1 ? DATA.missions[mIdx + 1] : null;
+        document.getElementById("mobile-title").textContent = `Day ${String(m.day).padStart(2, "0")} 학습서`;
         const isDone = state.doneMissions.includes(m.id);
-        const opts = DATA.missions.map(x => `<option value="${x.id}" ${x.id === m.id ? "selected" : ""}>Day ${x.day}</option>`).join("");
+        const opts = DATA.missions.map(x => {
+          const shortT = x.title.replace(/^Day\s*0?\d+\.\s*/i, "").slice(0, 26);
+          const mark = state.doneMissions.includes(x.id) ? "✓ " : "";
+          return `<option value="${x.id}" ${x.id === m.id ? "selected" : ""}>${mark}Day ${String(x.day).padStart(2, "0")}. ${escapeHtml(shortT)}</option>`;
+        }).join("");
 
         const sheet = document.getElementById("sheet");
         sheet.innerHTML = `
           <div class="chapter-top">
-            <span class="chapter-kicker">DAILY MISSION · DAY ${String(m.day).padStart(2, "0")}</span>
+            <span class="chapter-kicker">DAILY TEXTBOOK · DAY ${String(m.day).padStart(2, "0")} / ${DATA.missions.length}</span>
             <div class="quiet-controls">
               <div class="timer-inline">
                 <span class="timer-clock" id="m-timer">${fmtTime()}</span>
                 <button class="text-btn" id="t-toggle">${tId ? "정지" : "시작"}</button>
                 <button class="text-btn" id="t-reset">리셋</button>
               </div>
-              <select class="clean-select" id="m-select">${opts}</select>
-              <button class="btn ${isDone ? "done-active" : ""}" id="m-done-btn">${isDone ? "미션 완료됨" : "미션 완료"}</button>
+              <select class="clean-select" id="m-select" style="max-width:220px;">${opts}</select>
+              <button class="btn ${isDone ? "done-active" : ""}" id="m-done-btn">${isDone ? "학습 완료됨" : "Day 완료"}</button>
             </div>
           </div>
           <div class="prose" id="m-body">${renderMarkdown(m.bodyMd)}</div>
@@ -955,20 +963,31 @@
             <button class="btn primary" id="m-ans-btn">정답 및 해설 펼치기</button>
             <div class="answer-body prose" id="m-ans-body">${renderMarkdown(m.answersMd)}</div>
           </div>
+          <div class="page-turn">
+            ${prevM ? `<button class="btn" id="m-prev">← Day ${String(prevM.day).padStart(2, "0")}</button>` : `<span></span>`}
+            <button class="btn ${isDone ? "done-active" : ""}" id="m-done-btn-2">${isDone ? "Day 학습 완료됨" : "이 Day 학습 완료"}</button>
+            ${nextM ? `<button class="btn" id="m-next">Day ${String(nextM.day).padStart(2, "0")} →</button>` : `<span></span>`}
+          </div>
         `;
         renderMathIn(sheet);
 
+        const toggleMissionDone = () => {
+          const id = m.id;
+          state.doneMissions = state.doneMissions.includes(id) ? state.doneMissions.filter(x => x !== id) : [...state.doneMissions, id];
+          saveState();
+          updateSidebar();
+          renderMissionView();
+        };
         document.getElementById("m-select").addEventListener("change", e => {
           state.currentMissionId = e.target.value;
           saveState();
           renderMissionView();
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
-        document.getElementById("m-done-btn").addEventListener("click", () => {
-          const id = m.id;
-          state.doneMissions = state.doneMissions.includes(id) ? state.doneMissions.filter(x => x !== id) : [...state.doneMissions, id];
-          saveState();
-          renderMissionView();
-        });
+        document.getElementById("m-done-btn").addEventListener("click", toggleMissionDone);
+        document.getElementById("m-done-btn-2").addEventListener("click", toggleMissionDone);
+        if (prevM) document.getElementById("m-prev").addEventListener("click", () => { state.currentMissionId = prevM.id; saveState(); renderMissionView(); window.scrollTo({ top: 0, behavior: "instant" }); });
+        if (nextM) document.getElementById("m-next").addEventListener("click", () => { state.currentMissionId = nextM.id; saveState(); renderMissionView(); window.scrollTo({ top: 0, behavior: "instant" }); });
         document.getElementById("m-ans-btn").addEventListener("click", () => {
           const box = document.getElementById("m-ans-body");
           const open = box.classList.toggle("open");
